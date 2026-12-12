@@ -1,6 +1,10 @@
 # Upper density along a prescribed set, ergodic measures and mixing in hereditary frequent hypercyclicity
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25109065.svg)](https://doi.org/10.5281/zenodo.25109065)
+
 Author: Yitzchak Shmalo, The Hebrew University of Jerusalem.
+
+Archived on Zenodo: https://doi.org/10.5281/zenodo.25109065
 
 ## Abstract
 
