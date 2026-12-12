@@ -1,0 +1,9 @@
+Seed: none (exhaustive exact arithmetic, no random sampling)
+First long block, period=88, phases by times=15576
+Short and later blocks, periods=20,100, phases by times=20920
+Tail horizon=5, maximum observed transfer=1/1048576
+Residues J=1, subsets=1, minimum prefix=1
+Residues J=2, subsets=3, minimum prefix=3/5
+Residues J=3, subsets=4, minimum prefix=16/23
+Residues J=4, subsets=11, minimum prefix=43/85
+Residue prefixes tested=16496

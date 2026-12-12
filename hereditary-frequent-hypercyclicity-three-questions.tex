@@ -1,0 +1,583 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+
+\newcommand{\N}{\mathbb N}
+\newcommand{\C}{\mathbb C}
+\newcommand{\T}{\mathbb T}
+\newcommand{\nn}[1]{\lVert #1\rVert}
+\newcommand{\ud}{\overline{d}}
+\newcommand{\ld}{\underline{d}}
+\newcommand{\Du}{\overline{\mathcal D}}
+\newcommand{\Dl}{\underline{\mathcal D}}
+\newcommand{\1}{\mathbf 1}
+
+\title{Upper density along a prescribed set, ergodic measures and mixing in hereditary frequent hypercyclicity}
+\author{Yitzchak Shmalo\thanks{Einstein Institute of Mathematics and the Rachel and Selim Benin School of Computer
+Science and Engineering, The Hebrew University of Jerusalem, Jerusalem, Israel. Research done in partnership with Axia
+(BRAG Research Partnership).}}
+\date{December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+An operator is hereditarily frequently hypercyclic if, given countably many open sets and as many sets of times of
+positive lower density, one orbit visits each open set along a subset of positive lower density of the corresponding
+set of times; the upper version uses upper density. We answer three questions of Bayart, Grivaux, Matheron and Menet.
+For operators on separable Banach spaces, if some vector visits every open set along a subset of positive upper density of a fixed set of times, such vectors
+form a comeager set, so hereditary upper frequent hypercyclicity coincides with its weak form. An operator preserving
+an ergodic probability measure of full support is hereditarily upper frequently hypercyclic. There is a chaotic,
+topologically mixing, frequently hypercyclic operator on $\ell^1$ that is not hereditarily frequently hypercyclic, even
+in the weak sense.
+\end{abstract}
+
+\section{Introduction}\label{sec:intro}
+
+Throughout, $X$ is a separable infinite-dimensional complex Banach space and $T$ is a bounded linear operator on $X$.
+For $x\in X$ and $V\subseteq X$ write $N_T(x,V)=\{n\in\N:T^nx\in V\}$, where $\N=\{1,2,\dots\}$. For $E\subseteq\N$
+the lower and upper densities $\ld(E)$ and $\ud(E)$ are the $\liminf$ and the $\limsup$ of $|E\cap[1,N]|/N$ as
+$N\to\infty$; $\Dl$ and $\Du$ denote the families of sets of positive lower and positive upper density. For a family
+$\mathcal F$ of subsets of $\N$ closed under taking supersets, $T$ is $\mathcal F$-hypercyclic if some $x$ has
+$N_T(x,V)\in\mathcal F$ for every nonempty open $V$. Frequent hypercyclicity, introduced by Bayart and Grivaux
+\cite{BG}, is $\Dl$-hypercyclicity, and upper frequent hypercyclicity is $\Du$-hypercyclicity; Bonilla and
+Grosse-Erdmann \cite{BGE} treat these notions in the setting of general Furstenberg families.
+
+Bayart, Grivaux, Matheron and Menet \cite{BGMM} call $T$ hereditarily $\mathcal F$-hypercyclic if for every countable
+family of nonempty open sets $V_i$ and sets $A_i\in\mathcal F$ there is one vector $x$ with
+$N_T(x,V_i)\cap A_i\in\mathcal F$ for every $i$, and hereditarily $\mathcal F$-hypercyclic in the weak sense if for every
+$A\in\mathcal F$ there is a vector $x$ with $N_T(x,V)\cap A\in\mathcal F$ for every nonempty open $V$. For
+$\mathcal F=\Dl$ and $\mathcal F=\Du$ one speaks of hereditary frequent and hereditary upper frequent hypercyclicity.
+Section~9 of \cite{BGMM} lists questions on these notions. We prove that every nonempty set of upper frequently
+hypercyclic vectors along a fixed set of times is comeager, that an ergodic measure of full support forces hereditary
+upper frequent hypercyclicity, and that topological mixing and frequent hypercyclicity together do not force hereditary
+frequent hypercyclicity. These results answer Questions~9.23 and~9.7 of \cite{BGMM} and the question raised in its
+Remark~3.24, and they answer its Question~9.3 and the case $\mathcal F=\Du$ of its Question~9.2 for operators on Banach
+spaces. Question, theorem and remark numbers of \cite{BGMM} are
+those of its arXiv version.
+
+\subsection*{Upper density along a prescribed set}
+Bayart and Ruzsa \cite[Proposition~21]{BR} proved that the upper frequently hypercyclic vectors of $T$ form a residual
+set as soon as there is one. Bonilla and Grosse-Erdmann \cite[Theorem~15]{BGE} extended this to every upper Furstenberg
+family; their definition \cite[Definition~9]{BGE} asks the family to be uniformly left-invariant, so that $B-n$ belongs to
+it with $B$. For $A\subseteq\N$ let $\Du_A$ be the family of sets $B$ with $B\cap A\in\Du$. This family is not
+left-invariant, since a translate of $B$ meets $A$ in an unrelated set, and the argument of \cite{BGE} does not apply.
+Bayart, Grivaux, Matheron and Menet observe \cite[Proposition~9.1]{BGMM} that hereditary $\Du$-hypercyclicity and its
+weak form coincide for $T$ once every nonempty set of $\Du_A$-hypercyclic vectors is comeager, and ask
+\cite[Question~9.3]{BGMM} whether this is so. It is.
+
+\begin{theorem}\label{thm:comeager}
+Let $A\subseteq\N$ have positive upper density, and let $G_A(T)$ be the set of $x\in X$ with
+$\ud(N_T(x,V)\cap A)>0$ for every nonempty open $V\subseteq X$. If $G_A(T)$ is nonempty, then it is comeager in $X$.
+\end{theorem}
+
+In words: along a fixed set of times of positive upper density, one good orbit already makes a typical orbit good.
+
+The proof starts from $x\in G_A(T)$ and a ball $B$, and uses the vectors $x+\varepsilon T^rx$. The visits of $x$ to $B$
+along $A$ form a set $E$ of upper density $d>0$; translating them by $r$ moves them off $A$. A difference $s$ is
+popular if
+\[
+ \ud\bigl(E\cap(E-s)\bigr)\ \ge\ d^2/2,
+\]
+and at the times $n\in E\cap(E-s)\subseteq A$ the vector $T^n(x+\varepsilon T^{f+s}x)$ stays close to $T^nx$. A
+one-sided variant of the popular difference theorem of Bayart and Ruzsa \cite[Theorem~8]{BR}, with the same proof
+(Lemma~\ref{lem:popular}), gives a finite set of offsets $f$ that reach every $r$, which makes the density bound uniform over a dense set of vectors.
+
+\begin{corollary}\label{cor:weak}
+An operator on $X$ is hereditarily upper frequently hypercyclic if and only if it is hereditarily upper frequently
+hypercyclic in the weak sense.
+\end{corollary}
+
+\subsection*{Ergodic measures of full support}
+By a theorem of Bayart, Grivaux, Matheron and Menet \cite[Theorem~3.20]{BGMM}, an operator whose unimodular
+eigenvectors are perfectly spanning is hereditarily upper frequently hypercyclic, and their proof shows the same
+conclusion whenever $T$ preserves a Borel probability measure of full support with respect to which it is weakly mixing
+\cite[Remark~3.24]{BGMM}. They ask whether weak mixing can be replaced by ergodicity, and, in Question~9.23, whether an
+operator with an ergodic measure of full support can fail to be hereditarily upper frequently hypercyclic. Under weak
+mixing, averages of $\1_V(T^nx)$ along a set of times $A$ are asymptotically constant in $x$ in the weak sense. Under
+ergodicity alone they are not: the eigenfunctions of the Koopman operator correlate with $A$. The weak limits along
+a sequence $N_k$ realizing $\ud(A)$ have the form $\Psi\circ\pi$, where $\pi$ maps $X$ onto the Kronecker factor, a
+compact monothetic group $G$ with Haar measure $m$, and $\Psi$ is continuous with
+\[
+ \int_G\Psi\,dm\ =\ \ud(A)\,\mu(V).
+\]
+So $\Psi$ exceeds half its mean on a nonempty open set of phases, and a theorem of Shkarin on hypercyclic operators and
+rotations of compact groups \cite[Corollary~4.1]{Sh} shows that every nonempty open subset of $X$ meets the preimage of
+that set in positive measure.
+
+\begin{theorem}\label{thm:ergodic}
+Suppose that $T$ preserves an ergodic Borel probability measure $\mu$ of full support on $X$. For every nonempty open
+$V\subseteq X$ and every $A\subseteq\N$ of positive upper density, the set of $x\in X$ with
+\[
+ \ud\bigl(N_T(x,V)\cap A\bigr)\ \ge\ \tfrac12\,\ud(A)\,\mu(V)
+\]
+contains a dense $G_\delta$ subset of $X$. Consequently $T$ is hereditarily upper frequently hypercyclic.
+\end{theorem}
+
+This answers Question~9.23 of \cite{BGMM} in the negative and the question of \cite[Remark~3.24]{BGMM} in the
+positive. The second question in that remark, whether some operator has an ergodic measure of full support but no
+weakly mixing one, remains open. The proof uses no norm and holds verbatim on any infinite-dimensional Polish
+topological vector space, the setting of \cite{BGMM}.
+
+Bayart and Matheron \cite[Proposition~4.1(b)]{BM26} show that an operator with a dense set of periodic points is
+hereditarily upper frequently hypercyclic once, for every nonempty open $V$ and every $B$ of positive upper density, the
+vectors $u$ with $\ud(N_T(u,V)\cap B)$ above a fixed positive constant form a dense set. Theorem~\ref{thm:ergodic} gives such a uniform bound,
+$\tfrac12\ud(A)\mu(V)$, from an ergodic measure of full support, with no assumption on periodic points.
+
+\subsection*{Mixing without hereditary frequent hypercyclicity}
+Bayart, Grivaux, Matheron and Menet construct, on every $\ell^p$ with $1\le p<\infty$, a chaotic frequently hypercyclic
+operator and a set $A$ of positive lower density along which it is not frequently hypercyclic
+\cite[Theorem~5.2]{BGMM}. The construction runs through their Theorem~5.3, whose key hypothesis is a uniform bound
+\[
+ \nn{\pi_KT^j(I-\pi_K)x}\le\nn{(I-\pi_K)x}
+\]
+for all $x$ and all $j$ in a long window, where $\pi_K$ is the projection onto the first $K$ coordinates.
+Question~9.7 of \cite{BGMM} asks whether frequent hypercyclicity and topological mixing together force hereditary
+frequent hypercyclicity. They do not.
+
+\begin{theorem}\label{thm:mixing}
+There is a bounded operator $T$ on $\ell^1=\ell^1(\N_0;\C)$, where $\N_0=\N\cup\{0\}$, which is chaotic,
+topologically mixing and frequently hypercyclic, together with nonempty open sets $V_0,V_1$ and a set $A\subseteq\N$
+with $\ld(A)\ge1/4$, such that for every $x\in\ell^1$ at least one of $N_T(x,V_0)\cap A$ and $N_T(x,V_1)\cap A$ has
+lower density zero. In particular $T$ is not hereditarily frequently hypercyclic, even in the weak sense.
+\end{theorem}
+
+The operator is a direct limit of finite-dimensional periodic blocks, as in the $C$-type operators of Grivaux, Matheron
+and Menet \cite{GMM}. The uniform bound is replaced by an averaged one: on each window of times the first coordinate
+of $T^tx$ is within
+\[
+ \sum_{0\le t<m}\bigl|\xi(T^tx)-\nu_{n,x}(t)\bigr|\ \le\ m\,\nn{(I-P_{F_n})x}
+\]
+of a periodic sequence $\nu_{n,x}$ (Lemma~\ref{lem:average}); here $\xi$ is the first coordinate and $P_{F_n}$ is a
+coordinate projection. Vectors far out still reach the first coordinate, which gives mixing, but they do so at a
+sparse set of times. The residue argument of Bayart, Grivaux, Matheron and Menet then goes through with this averaged error.
+Frequent hypercyclicity comes from the periodic-point criterion of \cite[Theorem~5.35]{GMM}.
+
+As Bayart, Grivaux, Matheron and Menet observe \cite[Section~9.2]{BGMM}, a topologically mixing operator is
+hereditarily $\Dl$-transitive: for nonempty open $U,V$ the set of $n$ with $T^n(U)\cap V\ne\varnothing$ is cofinite, so
+its intersection with a set of positive lower density has positive lower density. Theorem~\ref{thm:mixing} therefore also gives a positive answer to Question~9.8 of
+\cite{BGMM}, which asks for a hereditarily $\Dl$-transitive frequently hypercyclic operator that is not hereditarily
+frequently hypercyclic. Question~9.8 was settled in \cite{ShHT} by a weighted backward shift on $c_0$ that is frequently hypercyclic and
+hereditarily $\Dl$-transitive but not hereditarily frequently hypercyclic. Its weight products stay bounded along long
+stretches of times, while a weighted backward shift on $c_0$ is mixing only if its weight products tend to infinity, so
+that shift is not mixing and leaves Question~9.7 open. The operator of Theorem~\ref{thm:mixing} is mixing.
+
+Sections~\ref{sec:comeager}, \ref{sec:ergodic} and~\ref{sec:mixing} prove Theorems~\ref{thm:comeager},
+\ref{thm:ergodic} and~\ref{thm:mixing}, in this order; they do not depend on each other. Section~\ref{sec:open} lists
+open problems.
+
+\section{Upper density along a prescribed set}\label{sec:comeager}
+
+This section proves Theorem~\ref{thm:comeager} and Corollary~\ref{cor:weak}. The combinatorial input is a one-sided
+popular difference lemma; the rest is the Baire category argument of Bayart and Ruzsa.
+
+Write $\N_0=\N\cup\{0\}$, and for $E\subseteq\N$ and $s\in\N_0$ let $E-s=\{n\in\N:n+s\in E\}$.
+
+\begin{lemma}\label{lem:popular}
+Let $E\subseteq\N$ have upper density $d>0$, and let
+\[
+ \mathcal P=\{s\in\N_0:\ud(E\cap(E-s))\ge d^2/2\}.
+\]
+There is a finite set $\Phi\subseteq\N_0$ with $\Phi+\mathcal P=\N_0$.
+\end{lemma}
+
+\begin{proof}
+Choose $N_i\to\infty$ with $|E\cap[1,N_i]|/N_i\to d$. Let $c_1<\dots<c_k$ in $\N_0$ satisfy $c_j-c_l\notin\mathcal P$
+for $j>l$, and put $g=\sum_{j=1}^k\1_{E-c_j}$. Each translate $E-c_j$ has density tending to $d$ along $(N_i)$, and for
+$j>l$ the substitution $n\mapsto n+c_l$ shows that $\ud((E-c_j)\cap(E-c_l))=\ud(E\cap(E-(c_j-c_l)))<d^2/2$. Cauchy--Schwarz
+on $[1,N_i]$ and the expansion of $g^2$ give
+\[
+ k^2d^2\ \le\ \limsup_{i\to\infty}\frac1{N_i}\sum_{n=1}^{N_i}g(n)^2\ \le\ kd+k(k-1)\frac{d^2}{2},
+\]
+so $k\le2/d-1$. Now build $\Phi$ greedily: start from $\Phi=\varnothing$ and, as long as $\N_0\setminus(\Phi+\mathcal P)$
+is nonempty, add its least element to $\Phi$. Since $0\in\mathcal P$, the elements added increase, and the difference
+between a new element and any earlier one lies outside $\mathcal P$. By the bound on $k$ the procedure stops after at most
+$2/d-1$ steps, with $\Phi+\mathcal P=\N_0$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:comeager}]
+Fix $x\in G_A(T)$; its orbit is dense. Let $U\subseteq X$ be nonempty and open, and choose $u\in X$ and $\rho>0$ with
+$B(u,2\rho)\subseteq U$, where $B(u,t)$ is the open ball of radius $t$ about $u$. Apply Lemma~\ref{lem:popular} to
+$E=N_T(x,B(u,\rho))\cap A$, of upper density $d=d_U>0$, and let $\Phi$ be the finite set it gives. Put
+\[
+ C=(\nn u+\rho)\max\bigl(1,\max_{f\in\Phi}\nn{T^f}\bigr),\qquad \varepsilon=\frac{\rho}{2C}.
+\]
+Let $r\in\N_0$ and write $r=f+s$ with $f\in\Phi$ and $s\in\mathcal P$. For $n\in E\cap(E-s)$ both $T^nx$ and $T^{n+s}x$
+lie in $B(u,\rho)$, so
+\[
+ \nn{T^n(x+\varepsilon T^rx)-u}\ \le\ \nn{T^nx-u}+\varepsilon\nn{T^f}\,\nn{T^{n+s}x}\ <\ \rho+\rho/2 .
+\]
+Since $E\cap(E-s)\subseteq A$, this gives
+\begin{equation}\label{eq:uniform}
+ \ud\bigl(N_T(x+\varepsilon T^rx,U)\cap A\bigr)\ \ge\ d_U^2/2\qquad(r\in\N_0).
+\end{equation}
+The map $z\mapsto x+\varepsilon z$ is a homeomorphism of $X$, so the vectors $x+\varepsilon T^rx$, $r\in\N_0$, are dense.
+
+Let $(U_j)_{j\ge1}$ be a countable base of nonempty open sets, and put $\eta_j=d_{U_j}^2/4$. For $j,K\in\N$ let
+\[
+ \mathcal O_{j,K}=\bigcup_{M\ge K}\Bigl\{z\in X:\bigl|N_T(z,U_j)\cap A\cap[1,M]\bigr|>\eta_jM\Bigr\}.
+\]
+Each set in braces is a finite union of finite intersections of the open sets $T^{-n}(U_j)$, hence open. By
+\eqref{eq:uniform}, $\mathcal O_{j,K}$ contains the dense set of vectors $x+\varepsilon T^rx$ built for $U=U_j$. By the
+Baire category theorem $\bigcap_{j,K}\mathcal O_{j,K}$ is a dense $G_\delta$ set. A vector in it has
+$\ud(N_T(z,U_j)\cap A)\ge\eta_j>0$ for every $j$, hence lies in $G_A(T)$, since every nonempty open set contains some
+$U_j$.
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\ref{cor:weak}]
+Hereditary upper frequent hypercyclicity implies its weak form. Conversely, suppose $T$ is hereditarily upper frequently
+hypercyclic in the weak sense. For $A$ of positive upper density the set $G_A(T)$ is then nonempty, hence comeager by
+Theorem~\ref{thm:comeager}; for $A$ of zero upper density it is empty. Proposition~9.1 of \cite{BGMM} now applies: given
+nonempty open sets $V_i$ and sets $A_i$ of positive upper density, $i\in\N$, a vector in the comeager set
+$\bigcap_iG_{A_i}(T)$ satisfies $\ud(N_T(x,V_i)\cap A_i)>0$ for every $i$.
+\end{proof}
+
+\section{Ergodic measures of full support}\label{sec:ergodic}
+
+This section proves Theorem~\ref{thm:ergodic}. Lemma~\ref{lem:correlations} removes the weakly mixing part of
+$\1_V$; the eigenfunction part is handled on the Kronecker factor.
+
+\begin{lemma}\label{lem:correlations}
+Let $S$ be an isometry of a complex Hilbert space $\mathcal H$, and let $\mathcal H_{\rm p}$ be the closed span of its
+eigenvectors. If $h\perp\mathcal H_{\rm p}$, then for every $g\in\mathcal H$
+\[
+ \frac1N\sum_{n=1}^N\bigl|\langle S^nh,g\rangle\bigr|^2\to0 .
+\]
+\end{lemma}
+
+\begin{proof}
+On the Hilbert space of Hilbert--Schmidt operators on $\mathcal H$ the map $K\mapsto SKS^*$ is an isometry, since
+$S^*S=I$. If $K=SKS^*$, then $K^*K=S(K^*K)S^*$, and multiplying on the right by $S$ shows that the compact positive
+operator $K^*K$ commutes with $S$. Each eigenspace of $K^*K$ for a positive eigenvalue is finite-dimensional and
+invariant under $S$; the restriction of the isometry $S$ to it is unitary, so the eigenspace lies in $\mathcal H_{\rm p}$.
+Hence $K^*Kh=0$ and $Kh=0$. For $v\in\mathcal H$ let $K_vz=\langle z,v\rangle v$. Then $\langle K,K_h\rangle_{\rm HS}
+=\langle Kh,h\rangle=0$ for every fixed point $K$, and the mean ergodic theorem shows that the averages of
+$S^nK_h(S^*)^n=K_{S^nh}$ tend to zero in Hilbert--Schmidt norm. Their inner products with $K_g$ are the averages in the
+statement, since $\langle K_{S^nh},K_g\rangle_{\rm HS}=|\langle S^nh,g\rangle|^2$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:ergodic}]
+Let $\mathcal H=L^2(X,\mu)$ and let $Sf=f\circ T$ be the Koopman isometry; $\mathcal H$ is separable. Let
+$\Lambda\subseteq\T$ be the set of eigenvalues of $S$, where $\T$ is the unit circle. Eigenspaces of an isometry for
+distinct eigenvalues are orthogonal, so $\Lambda$ is countable. By ergodicity every eigenvalue has a one-dimensional
+eigenspace, spanned by an eigenfunction $e_\lambda$ of modulus one almost everywhere.
+
+Let $\gamma=(\lambda)_{\lambda\in\Lambda}\in\T^\Lambda$ and let $G$ be the closure of the group generated by $\gamma$, a
+compact metrizable monothetic group with Haar probability $m$. Positive powers of $\gamma$ return arbitrarily close to
+the identity, so they are dense in $G$. The map $\pi_0=(e_\lambda)_\lambda$ satisfies $\pi_0(Tx)=\gamma\pi_0(x)$ almost
+everywhere, so its class modulo the closed subgroup $G$ of $\T^\Lambda$ is invariant, hence almost everywhere constant; dividing by a representative gives a
+measurable map $\pi:X\to G$ with $\pi(Tx)=\gamma\pi(x)$ almost everywhere. Its law is invariant under translation by
+$\gamma$, hence by every element of $G$, and so equals $m$. The characters of $G$ pull back under $\pi$ to eigenfunctions,
+and every eigenspace is spanned by such a pullback; by the Stone--Weierstrass theorem, composition with $\pi$ maps
+$L^2(G,m)$ onto $\mathcal H_{\rm p}$, and the orthogonal projection onto $\mathcal H_{\rm p}$ is the conditional
+expectation with respect to $\pi$.
+
+The law $\kappa$ of $(x,\pi(x))$, $x$ distributed according to $\mu$, has full support in $X\times G$. Indeed, $\kappa$
+is invariant under the continuous map $(z,b)\mapsto(Tz,\gamma b)$, so its closed support is forward invariant. By the
+ergodic theorem applied to a countable base, $\mu$-almost every $x$ has a dense orbit, so the support contains a point
+$(x,\pi(x))$ with $x$ hypercyclic. By Shkarin's theorem \cite[Corollary~4.1]{Sh}, $\{(T^nx,\gamma^n):n\ge0\}$ is dense in
+$X\times G$, and multiplying the second coordinate by $\pi(x)$ shows that the orbit of $(x,\pi(x))$ is dense in
+$X\times G$.
+
+Fix $V$ and $A$, and write $\delta=\ud(A)$. For $N\in\N$ put
+\[
+ F_N(x)=\frac1N\sum_{n\in A\cap[1,N]}\1_V(T^nx),\qquad \nu_N=\frac1N\sum_{n\in A\cap[1,N]}\delta_{\gamma^n},
+\]
+where $\delta_b$ is the point mass at $b\in G$. Choose $N_k\to\infty$ with $|A\cap[1,N_k]|/N_k\to\delta$ such that
+$\nu_{N_k}$ converges weakly to a measure $\nu$. The unweighted averages of $\delta_{\gamma^n}$ converge weakly to $m$,
+since every limit point is invariant under translation by $\gamma$. As $\nu_N$ is dominated by them, $\nu\le m$ and
+$\nu(G)=\delta$; let $w=d\nu/dm$, so $0\le w\le1$.
+
+Write the projection of $\1_V$ onto $\mathcal H_{\rm p}$ as $f\circ\pi$, so $0\le f\le1$ and $\int f\,dm=\mu(V)$. Since
+$F_N=\frac1N\sum_{n\in A\cap[1,N]}S^n\1_V$, Lemma~\ref{lem:correlations} and the Cauchy--Schwarz inequality show that the
+part $\frac1N\sum_{n\in A\cap[1,N]}S^n(\1_V-f\circ\pi)$ tends to zero weakly in $\mathcal H$. The other part is
+$\frac1N\sum_{n\in A\cap[1,N]}f(\gamma^n\pi(x))$. For continuous $f$ it converges along $N_k$, pointwise and in $L^2$,
+to $\Psi\circ\pi$, where
+\[
+ \Psi(b)=\int_Gf(bt)\,w(t)\,dm(t)=\int_Gf(t)\,w(b^{-1}t)\,dm(t)\qquad(b\in G).
+\]
+For general $f\in L^2(G,m)$ the same holds by approximation, because averaging translates of a function against a
+positive measure of mass at most one has norm at most one on $L^2(G,m)$. The second formula and the continuity of
+translation in $L^2(G,m)$ show that $\Psi$ is continuous. Thus $F_{N_k}\to\Psi\circ\pi$ weakly in $\mathcal H$, with
+$\Psi\ge0$ continuous and $\int_G\Psi\,dm=\delta\mu(V)$.
+
+Let $c=\delta\mu(V)/2$. The open set $\Omega=\{b\in G:\Psi(b)>c\}$ is nonempty. Let $O\subseteq X$ be nonempty and open.
+Since $\kappa$ has full support, $W=O\cap\pi^{-1}(\Omega)$ has $\mu(W)>0$. Testing the weak convergence against $\1_W$
+gives $\int_WF_{N_k}\,d\mu\to\int_W\Psi\circ\pi\,d\mu>c\,\mu(W)$, so for all large $k$ some point of $O$ has
+$F_{N_k}>c$. Hence for every $K\in\N$ the set $\bigcup_{N\ge K}\{x:F_N(x)>c\}$ is dense; it is open, being a union of
+finite unions of finite intersections of the sets $T^{-n}(V)$. The intersection over $K$ is a dense $G_\delta$ set, and
+each of its points has $F_N(x)>c$ for infinitely many $N$, that is, $\ud(N_T(x,V)\cap A)\ge c$. For countably many pairs
+$(V_i,A_i)$ the intersection of these dense $G_\delta$ sets is nonempty by the Baire category theorem, which is
+hereditary upper frequent hypercyclicity.
+\end{proof}
+
+\section{Mixing without hereditary frequent hypercyclicity}\label{sec:mixing}
+
+This section constructs the operator of Theorem~\ref{thm:mixing} and proves its properties: frequent hypercyclicity
+and chaos from a criterion of Grivaux, Matheron and Menet, mixing from a direct computation, and the failure of
+hereditary frequent hypercyclicity from Lemma~\ref{lem:average}.
+
+\subsection*{The criterion for frequent hypercyclicity}
+We use the following criterion of Grivaux, Matheron and Menet \cite[Theorem~5.35]{GMM} (Theorem~5.31 in the arXiv
+version). Let $X_0$ be a dense $T$-invariant linear subspace of $X$ consisting of periodic vectors, and let
+$\alpha\in(0,1)$. Suppose that for every $v\in X_0$, every $\varepsilon>0$ and every period $d_0$ of a vector of $X_0$
+there are $z\in X_0$ and integers $s,d\ge1$ with the following properties: $d$ is a multiple of $d_0$ and of the period
+of $z$, and $\nn{T^kz}<\varepsilon$ and $\nn{T^{s+k}z-T^kv}<\varepsilon$ for $0\le k\le\alpha d$. Then $T$ is chaotic
+and frequently hypercyclic.
+
+\subsection*{A finite extension}
+Suppose an operator $T$ is already defined on a finite-dimensional coordinate space $E$, whose restriction $R=T|_E$
+satisfies $R^J=I$ for some $J\ge1$, and let $u$ be one of the unit coordinate vectors of $E$. We add $D$ new coordinates
+$f_0,\dots,f_{D-1}$, with $J\mid D$, indexed cyclically modulo $D$. Let $s,L,r$ be positive integers with
+\[
+ s-1-r\ge0,\qquad L-1-r\ge0,\qquad s+L<D,\qquad J\mid L,
+\]
+and let $n,b$ be positive integers with $r=b+n$. Put $p_i=1$ for $i\in[s,s+L)$ and $p_i=0$ for the other $i\in[0,D)$.
+Put $a_i=2^{-n}$, except on two ramps ending at $k=s-1$ and $k=s+L-1$, where $a_{k-r+j}=2^{-n+j}$ for $0\le j\le r$.
+Extend $a_i$ and $p_i$ $D$-periodically. The ramps are disjoint, $a_{k}=2^b$ at their ends, and $a_{i+1}\le2a_i$ for
+every $i$. On the new coordinates let
+\begin{equation}\label{eq:column}
+ Tf_i=\frac{a_{i+1}}{a_i}f_{i+1}+\frac{p_{i+1}-p_i}{a_i}R^{i+1-s}u ,
+\end{equation}
+where negative powers of $R$ are defined through $R^J=I$. The second term is nonzero only for $i+1\in\{s,s+L\}$ modulo
+$D$, where it equals $\pm2^{-b}u$, because $R^L u=u$. Hence each new column has $\ell^1$ norm at most $3$. The vectors
+$g_i=a_if_i+p_iR^{i-s}u$ satisfy $Tg_i=g_{i+1}$ and $g_D=g_0$, so they span a complement of $E$ on which $T^D=I$, and
+\begin{equation}\label{eq:orbit}
+ T^t(a_if_i)=a_{i+t}f_{i+t}+(p_{i+t}-p_i)R^{i+t-s}u\qquad(t\ge0).
+\end{equation}
+Several blocks with the same $D,s,L,r,b,n$, one for each unit coordinate vector $u$ of $E$, may be added at once; their
+coordinates are kept apart by writing $f_{u,i}$.
+
+\subsection*{The construction}
+For a coordinate space $G$ let $P_G$ be the coordinate projection onto it. Start with $E_0=\C e_0$, $Te_0=e_0$,
+$D_0=1$ and $M_0=1$. At stage $n\ge1$ put
+\[
+ b_n=4(M_{n-1}+1),\qquad r_n=b_n+n,\qquad h_n=r_n+1,
+\]
+and use $b=b_n$, $r=r_n$ in all blocks of stage $n$.
+
+First family. Choose $J_n$ divisible by $8D_{n-1}$ with $J_n/8\ge r_n+2$, and extend $E_{n-1}$ to $F_n$ by one block for
+each unit coordinate vector of $E_{n-1}$, with $D=J_n$, $s=J_n/2$, $L=J_n/4$; the earlier period is $J=D_{n-1}$. Then
+$T^{J_n}=I$ on $F_n$.
+
+Second family. Let $L_n$ be the least multiple of $J_n$ with $L_n\ge r_n+1$. Let $\mathcal R_n$ be the family of subsets
+of $[0,J_n)$ with at least $J_n/2$ elements, $C_n=|\mathcal R_n|$, and $(R_{n,j})_{0\le j<C_n}$ an enumeration of it.
+Choose a multiple $H_n$ of $J_n$ with
+\[
+ H_n\ge\max\{2J_n,\ M_{n-1}+1,\ 2^nL_n3^{J_n}\},\qquad\text{and put}\qquad M_n=(n+1)^{C_n}H_n .
+\]
+This $M_n$ fixes $b_{n+1}$, $r_{n+1}$ and $h_{n+1}$. Extend $F_n$ to $E_n$ by one block for each unit coordinate vector
+of $F_n$, with $s=h_{n+1}$, $L=L_n$, earlier period $J=J_n$, and $D=D_n$ a multiple of $J_n$ larger than
+$\max\{M_n,h_{n+1}+L_n\}$. The conditions of the extension hold since $h_{n+1}>h_n=r_n+1$ and $L_n\ge r_n+1$.
+
+Labelling the new coordinates successively, the union of the $E_n$ is the space $c_{00}$ of finitely supported
+sequences. It is invariant under $T$ and consists of periodic vectors. Every column has $\ell^1$ norm at most $3$, so $T$
+extends to a bounded operator on $X=\ell^1$ with $\nn T\le3$.
+
+\subsection*{Frequent hypercyclicity, chaos and mixing}
+Let $v=\sum_uv_uu\in E_{n-1}$ and put $z=\sum_uv_u2^{-n}f_{u,0}$, using the first family of stage $n$. The first ramp
+starts at $s-1-r_n>J_n/8$ and the second at $s+J_n/4-1-r_n>s+J_n/8$, so \eqref{eq:orbit} gives, for $0\le k\le J_n/8$,
+\[
+ \nn{T^kz}=2^{-n}\nn v,\qquad \nn{T^{s+k}z-T^kv}=2^{-n}\nn v .
+\]
+The period of $z$ divides $J_n$. A period $d_0$ of a vector of $c_{00}$ divides $D_{n-1}$, hence $J_n$, as soon as that
+vector lies in $E_{n-1}$. The criterion above, with $X_0=c_{00}$, $\alpha=1/8$, $d=J_n$ and $n$ large, shows that $T$ is
+chaotic and frequently hypercyclic.
+
+For mixing let $x,y\in c_{00}$, and for $t\ge h_1$ let $n$ be such that $h_n\le t<h_{n+1}$. For large $t$ both $x$ and
+$y$ lie in $F_n$. In the second family of stage $n$ take the phase $i=s-t$, with $s=h_{n+1}$. Then
+$1\le i\le s-1-r_n$, so $p_i=0$ and $a_i=2^{-n}$, while $p_s=1$ and $a_s=2^{-n}$, and \eqref{eq:orbit} gives
+$T^t(2^{-n}f_{u,i})=u+2^{-n}f_{u,s}$. Writing $y-T^tx=\sum_uv_uu$ in $F_n$ and $z_t=\sum_uv_u2^{-n}f_{u,i}$,
+\[
+ \nn{z_t}=\nn{T^t(x+z_t)-y}=2^{-n}\nn{y-T^tx}.
+\]
+The orbit of $x$ is periodic, so the right-hand side tends to zero. Given nonempty open sets $U,V$, choose $x\in U\cap
+c_{00}$ and $y\in V\cap c_{00}$; for all large $t$, $x+z_t\in U$ and $T^t(x+z_t)\in V$. So $T$ is topologically mixing.
+
+\subsection*{Periodic approximation on a window}
+Let $\xi(x)=x(0)$ be the first coordinate. For $x\in X$ and $n\ge1$ split $x$ into its part in $F_n$, its coordinates
+$x_{u,i}$ in the second family of stage $n$, and its part beyond $E_n$, and let $R=T|_{F_n}$. With $p_i,a_i,s$ those of
+the second family, define the $J_n$-periodic function
+\[
+ \nu_{n,x}(t)=\xi\Bigl(R^t\Bigl(P_{F_n}x-\sum_{u,i}\frac{x_{u,i}\,p_i}{a_i}R^{i-s}u\Bigr)\Bigr)\qquad(t\ge0).
+\]
+
+\begin{lemma}\label{lem:average}
+For $x\in X$, $n\ge1$ and $H_n\le m\le M_n$,
+\[
+ \sum_{0\le t<m}\bigl|\xi(T^tx)-\nu_{n,x}(t)\bigr|\ \le\ m\,\nn{(I-P_{F_n})x}.
+\]
+\end{lemma}
+
+\begin{proof}
+By \eqref{eq:orbit}, the part of $T^t(x_{u,i}f_{u,i})$ in $F_n$ is $x_{u,i}a_i^{-1}(p_{i+t}-p_i)R^{i+t-s}u$; the terms with
+$p_i$ are accounted for in $\nu_{n,x}$. For each $(u,i)$ at most $L_n$ of the times $0\le t<M_n$ have $p_{i+t}=1$,
+because $M_n<D_n$. Since $a_i^{-1}\le2^n$ and $\nn{R^ju}\le3^{J_n}$ for every $j$, the remaining terms of the second family
+contribute at most $2^nL_n3^{J_n}\nn{(P_{E_n}-P_{F_n})x}\le H_n\nn{(P_{E_n}-P_{F_n})x}$ to the sum.
+
+Every column beyond $E_n$ has its link into earlier coordinates of norm at most $2^{-b_{n+1}}$, since the $b_k$ increase.
+In the decomposition of $X$ into the span of $E_n$ and the span of the later coordinates, the block of $T$ from the second
+to the first therefore has norm at most $2^{-b_{n+1}}$, by the column formula for the norm on $\ell^1$. The corresponding
+block of $T^t$ is a sum of $t$ products, each with one such factor and $t-1$ factors of norm at most $3$; for $1\le t<M_n$
+its norm is at most $t3^{t-1}2^{-b_{n+1}}\le4^t2^{-b_{n+1}}\le2^{2M_n-4M_n-4}\le1$, because $b_{n+1}=4(M_n+1)$, and
+for $t=0$ it vanishes. So the part of $x$
+beyond $E_n$ contributes at most $m\nn{(I-P_{E_n})x}$. As $H_n\le m$ and $\ell^1$ norms of disjointly supported parts
+add, the lemma follows.
+\end{proof}
+
+\subsection*{The set of times}
+Define $A$ as a set of nonnegative integers and then remove $0$. It contains $[0,M_0)$ and every $[M_{n-1},H_n)$. For
+$0\le j<C_n$, inside
+\[
+ I_{n,j}=\bigl[(n+1)^jH_n,\ (n+1)^{j+1}H_n\bigr)
+\]
+it contains the times whose residue modulo $J_n$ lies in $R_{n,j}$. The intervals $I_{n,j}$, $0\le j<C_n$, tile
+$[H_n,M_n)$, and their endpoints are multiples of $J_n$, so every completed interval is at least half covered. For a prefix
+$[0,m)$ ending inside $I_{n,j}$, an incomplete last period costs at most $J_n/2$, and $m\ge H_n\ge2J_n$; hence
+$\ld(A)\ge1/4$.
+
+\begin{proof}[Proof of Theorem~\ref{thm:mixing}]
+Let $V_\theta=\{x:|\xi(x)-\theta|<1/8\}$ for $\theta\in\{0,1\}$. Fix $x\in X$ and $n\ge1$. The sets of residues $t$ modulo
+$J_n$ with $|\nu_{n,x}(t)-\theta|<1/4$, $\theta=0,1$, are disjoint, so one of them, for $\theta=\theta_n$, has at most
+$J_n/2$ elements; its complement is $R_{n,j}$ for some $j$. Let $m=(n+1)^{j+1}H_n\le M_n$. A time $t\in I_{n,j}\cap A$ with
+$T^tx\in V_{\theta_n}$ has $|\nu_{n,x}(t)-\theta_n|\ge1/4$ and $|\xi(T^tx)-\theta_n|<1/8$, so
+$|\xi(T^tx)-\nu_{n,x}(t)|>1/8$. Counting the times before $I_{n,j}$ by its left endpoint $m/(n+1)$ and the others by
+Lemma~\ref{lem:average},
+\[
+ \frac{\bigl|N_T(x,V_{\theta_n})\cap A\cap[1,m)\bigr|}{m}\ \le\ \frac1{n+1}+8\,\nn{(I-P_{F_n})x}.
+\]
+Some $\theta$ equals $\theta_n$ for infinitely many $n$. Along those $n$ the right-hand side tends to zero, so
+$\ld(N_T(x,V_\theta)\cap A)=0$. In particular no $x$ has $N_T(x,V)\cap A\in\Dl$ for every nonempty open $V$, and $T$ is
+not hereditarily frequently hypercyclic in the weak sense.
+\end{proof}
+
+\section{Open problems}\label{sec:open}
+
+\begin{enumerate}
+\item Does Theorem~\ref{thm:comeager} hold on separable Fr\'echet spaces? The proof bounds $T^f(T^{n+s}x)$ uniformly in
+$n$ through the single norm in which $T^{n+s}x$ is close to $u$. In a Fr\'echet space the visits to a ball control one
+seminorm, while $T^f$ is bounded only from a larger seminorm into it.
+
+\item Is there an operator which is hereditarily frequently hypercyclic in the weak sense but not hereditarily frequently
+hypercyclic? Bayart, Grivaux, Matheron and Menet consider it plausible that the two notions differ for lower density
+\cite[Section~9.1]{BGMM}. For lower density,
+Lemma~\ref{lem:popular} gives no bound at every scale: the sets $E\cap(E-s)$ are large only along the sequence that
+realizes $\ud(E)$.
+
+\item Is an operator with an ergodic Borel probability measure of full support hereditarily frequently hypercyclic, or at
+least hereditarily frequently hypercyclic in the weak sense? The proof of Theorem~\ref{thm:ergodic} works along one
+sequence $N_k$ and the limit measure $\nu$ of the phases $\gamma^n$, $n\in A\cap[1,N_k]$; for lower density the set of
+good phases $\{\Psi>c\}$ would have to serve every $N$, and different limit points of $(\nu_N)$ give different $\Psi$.
+
+\item Is there an operator with an ergodic Borel probability measure of full support but no weakly mixing measure of full
+support \cite[Remark~3.24]{BGMM}? Theorem~\ref{thm:ergodic} removes the question's bearing on hereditary upper frequent
+hypercyclicity but not the question itself.
+
+\item Is there a frequently hypercyclic, topologically mixing operator on a Hilbert space, or on any reflexive space,
+that is not hereditarily frequently hypercyclic? The norm bound $\nn T\le3$ and the tail estimate in
+Lemma~\ref{lem:average} use that on $\ell^1$ the norm of an operator is its largest column norm. On $\ell^p$ with $p>1$
+column norms do not bound the operator, and the links $2^{-b}u$ from all blocks of a stage land on the same coordinates.
+\end{enumerate}
+
+\section*{Code and data availability}
+No computation is needed for the proofs. The script \texttt{check\_blocks.py} uses Python~3 and exact rational
+arithmetic from its standard library. It computes powers of the operator of Section~\ref{sec:mixing} on finite blocks
+directly from the columns \eqref{eq:column}, without the formula \eqref{eq:orbit}. On these blocks it checks that formula,
+the period, the column norms and the tail transfer bound, for the stage-one parameters $b_1=8$, $J_1=88$ and for two
+smaller blocks. It also checks the bound $\ld\ge1/4$ for the analogue of the set $A$ with ratio $2$ between consecutive intervals and periods up to
+$4$. Its output is \texttt{CHECK.log}; both are distributed with the source files. The
+work used Math Brain~\cite{MathBrainRepo}.
+
+\section*{Acknowledgments}
+This work was done by multiple AI agents, Claude (Anthropic) and Codex (OpenAI), connected to Math
+Brain~\cite{MathBrainRepo} and working inside the Brain framework~\cite{BrainFramework}; see also the Math Brain
+paper~\cite{MathBrainPaper}.
+
+\section*{Funding}
+The research presented in this paper was supported by the European Research Council (ERC) under the European Union's
+Horizon Europe research and innovation program (grant agreement No.~101041711). It was also supported by the Simons
+Foundation as part of the Collaboration on the Mathematical and Scientific Foundations of Deep Learning, by Heights Labs,
+by Convex Nexus Capital, by the Israel Science Foundation (grant number 2258/19 and ISF Grant 4101/25), and by Axia
+through the BRAG Research Partnership. Computational resources were provided in part by Google Cloud through its
+education credits program (credit 530550103).
+
+\begin{thebibliography}{99}
+
+\bibitem{BG}
+F.~Bayart and S.~Grivaux, \emph{Frequently hypercyclic operators}, Trans.\ Amer.\ Math.\ Soc.\ \textbf{358} (2006),
+5083--5117. \url{https://doi.org/10.1090/S0002-9947-06-04019-0}
+
+\bibitem{BGMM}
+F.~Bayart, S.~Grivaux, \'E.~Matheron and Q.~Menet, \emph{Hereditarily frequently hypercyclic operators and disjoint
+frequent hypercyclicity}, Ergodic Theory Dynam.\ Systems \textbf{45} (2025), no.~10, 3021--3072.
+\url{https://doi.org/10.1017/etds.2025.13}; arXiv:2409.07103. Numbered statements are cited from the arXiv version.
+
+\bibitem{BR}
+F.~Bayart and I.~Z.~Ruzsa, \emph{Difference sets and frequently hypercyclic weighted shifts}, Ergodic Theory Dynam.\
+Systems \textbf{35} (2015), no.~3, 691--709. \url{https://doi.org/10.1017/etds.2013.77}
+
+\bibitem{BGE}
+A.~Bonilla and K.-G.~Grosse-Erdmann, \emph{Upper frequent hypercyclicity and related notions}, Rev.\ Mat.\ Complut.\
+\textbf{31} (2018), no.~3, 673--711. \url{https://doi.org/10.1007/s13163-018-0260-y}
+
+\bibitem{GMM}
+S.~Grivaux, \'E.~Matheron and Q.~Menet, \emph{Linear dynamical systems on Hilbert spaces: typical properties and
+explicit examples}, Mem.\ Amer.\ Math.\ Soc.\ \textbf{269} (2021), no.~1315. \url{https://doi.org/10.1090/memo/1315};
+arXiv:1703.01854.
+
+\bibitem{Sh}
+S.~Shkarin, \emph{Universal elements for non-linear operators and their applications}, J.\ Math.\ Anal.\ Appl.\
+\textbf{348} (2008), no.~1, 193--210. \url{https://doi.org/10.1016/j.jmaa.2008.07.007}
+
+\bibitem{ShHT}
+Y.~Shmalo, \emph{Hereditary lower-density transitivity without hereditary frequent hypercyclicity}, preprint, Zenodo,
+2026. \url{https://doi.org/10.5281/zenodo.25094508}
+
+\bibitem{BM26}
+F.~Bayart and \'E.~Matheron, \emph{On the dynamics of composition operators: supercyclicity, odometers and
+translations}, preprint, 2026. arXiv:2605.23736.
+
+\bibitem{MathBrainRepo}
+Y.~Shmalo, \emph{Math Brain: public snapshot, code and tests}, 2026.
+\url{https://github.com/yspennstate/math-brain-public}
+
+\bibitem{MathBrainPaper}
+Y.~Shmalo, \emph{Math Brain: shared, auditable memory for multi-agent mathematical research}, October 2026.
+\url{https://github.com/yspennstate/math-brain-public/tree/main/papers/math-brain-2026-10-24}
+
+\bibitem{BrainFramework}
+Y.~Shmalo, \emph{Brain Framework}, public software repository, 2026.
+\url{https://github.com/yspennstate/brain-framework-public}
+
+\end{thebibliography}
+
+\section*{Declaration of generative AI and AI-assisted technologies}
+This paper is part of a research project on AI systems working on open problems in mathematics; the author chose the
+project and its list of problems, from which Questions~9.3, 9.7 and~9.23 of \cite{BGMM} were taken. Seven AI sessions
+worked on it: six OpenAI Codex sessions (model gpt-6.2-sol) and two Claude Opus 5.5 (Anthropic) sessions, one of which
+consulted a second Claude model acting as reviewer. Three Codex sessions proposed Theorems~\ref{thm:comeager},
+\ref{thm:ergodic} and~\ref{thm:mixing} with their proofs. Three others refereed one proof each, and one of them gave an
+independent proof of frequent hypercyclicity in Theorem~\ref{thm:mixing}. The first Claude session checked the three
+proofs line by line and checked the citations and the hypotheses of the cited results against the sources; the second
+read the final text independently. The first wrote the present text, Corollary~\ref{cor:weak}, the statements on chaos
+and on the weak form in Theorem~\ref{thm:mixing}, the remark on Question~9.8 and the open problems. The questions,
+Proposition~9.1 and the method of Theorem~5.3 are due to Bayart, Grivaux, Matheron and Menet \cite{BGMM}. Lemma~\ref{lem:popular} is a one-sided variant of the popular difference theorem
+of Bayart and Ruzsa \cite{BR}, proved the same way. The residuality argument goes back to their Proposition~21 and to Bonilla and
+Grosse-Erdmann \cite{BGE}. The density of orbits in products with compact group rotations is due to Shkarin \cite{Sh}.
+The criterion for frequent hypercyclicity is due to Grivaux, Matheron and Menet \cite{GMM}. What is new here is Theorems~\ref{thm:comeager}, \ref{thm:ergodic}
+and~\ref{thm:mixing}, Corollary~\ref{cor:weak} and Lemma~\ref{lem:average}. The script
+\texttt{check\_blocks.py} was run and its output is \texttt{CHECK.log}. No proof assistant was used. The human author directed and authorized the final release of
+this paper, stands behind every mathematical claim, citation and any remaining error, and assumes full and sole
+scholarly responsibility.
+
+\section*{Declaration of competing interest}
+The author holds equity in Heights Labs and in Convex Nexus Capital and has a management role at Convex Nexus Capital.
+These entities are included in the funding declaration above.
+
+\end{document}
