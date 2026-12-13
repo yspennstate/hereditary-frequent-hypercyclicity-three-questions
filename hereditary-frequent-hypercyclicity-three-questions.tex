@@ -168,6 +168,12 @@ hereditarily $\Dl$-transitive but not hereditarily frequently hypercyclic. Its w
 stretches of times, while a weighted backward shift on $c_0$ is mixing only if its weight products tend to infinity, so
 that shift is not mixing and leaves Question~9.7 open. The operator of Theorem~\ref{thm:mixing} is mixing.
 
+Other questions of \cite[Section~9]{BGMM} have been answered recently: He gave a chaotic hereditarily frequently
+hypercyclic operator that is not mixing \cite{He1}, answering Questions~9.16 and~9.20, and one whose only periodic point
+is zero \cite{He2}, answering Question~9.18; Zhao answered Question~9.22 \cite{Zh1}; and Question~9.17 is answered in
+\cite{ShUF}. For weighted backward shifts on Fr\'echet sequence spaces with an unconditional basis, Zhao \cite{Zh2} shows
+that a nontrivial invariant probability measure exists exactly when the shift is chaotic.
+
 Sections~\ref{sec:comeager}, \ref{sec:ergodic} and~\ref{sec:mixing} prove Theorems~\ref{thm:comeager},
 \ref{thm:ergodic} and~\ref{thm:mixing}, in this order; they do not depend on each other. Section~\ref{sec:open} lists
 open problems.
@@ -543,6 +549,26 @@ Y.~Shmalo, \emph{Hereditary lower-density transitivity without hereditary freque
 F.~Bayart and \'E.~Matheron, \emph{On the dynamics of composition operators: supercyclicity, odometers and
 translations}, preprint, 2026. arXiv:2605.23736.
 
+\bibitem{He1}
+Z.~He, \emph{A uniformly rigid chaotic operator with hereditary frequent hypercyclicity}, preprint, Zenodo, 2026.
+\url{https://doi.org/10.5281/zenodo.24799184}
+
+\bibitem{He2}
+Z.~He, \emph{A hereditarily frequently hypercyclic operator with only the zero periodic point}, preprint, Zenodo, 2026.
+\url{https://doi.org/10.5281/zenodo.24767639}
+
+\bibitem{ShUF}
+Y.~Shmalo, \emph{Hereditary frequent hypercyclicity need not imply hereditary upper frequent hypercyclicity},
+preprint, Zenodo, 2026. \url{https://doi.org/10.5281/zenodo.25145191}
+
+\bibitem{Zh1}
+G.~Zhao, \emph{Hereditary frequent hypercyclicity and spectral rigidity}, preprint, Zenodo, 2026.
+\url{https://doi.org/10.5281/zenodo.24925346}
+
+\bibitem{Zh2}
+G.~Zhao, \emph{Invariant probabilities force chaos for weighted shifts}, preprint, Zenodo, 2026.
+\url{https://doi.org/10.5281/zenodo.24963992}
+
 \bibitem{MathBrainRepo}
 Y.~Shmalo, \emph{Math Brain: public snapshot, code and tests}, 2026.
 \url{https://github.com/yspennstate/math-brain-public}
@@ -558,23 +584,27 @@ Y.~Shmalo, \emph{Brain Framework}, public software repository, 2026.
 \end{thebibliography}
 
 \section*{Declaration of generative AI and AI-assisted technologies}
-This paper is part of a research project on AI systems working on open problems in mathematics; the author chose the
-project and its list of problems, from which Questions~9.3, 9.7 and~9.23 of \cite{BGMM} were taken. Seven AI sessions
-worked on it: six OpenAI Codex sessions (model gpt-6.2-sol) and two Claude Opus 5.5 (Anthropic) sessions, one of which
-consulted a second Claude model acting as reviewer. Three Codex sessions proposed Theorems~\ref{thm:comeager},
-\ref{thm:ergodic} and~\ref{thm:mixing} with their proofs. Three others refereed one proof each, and one of them gave an
-independent proof of frequent hypercyclicity in Theorem~\ref{thm:mixing}. The first Claude session checked the three
-proofs line by line and checked the citations and the hypotheses of the cited results against the sources; the second
-read the final text independently. The first wrote the present text, Corollary~\ref{cor:weak}, the statements on chaos
-and on the weak form in Theorem~\ref{thm:mixing}, the remark on Question~9.8 and the open problems. The questions,
-Proposition~9.1 and the method of Theorem~5.3 are due to Bayart, Grivaux, Matheron and Menet \cite{BGMM}. Lemma~\ref{lem:popular} is a one-sided variant of the popular difference theorem
-of Bayart and Ruzsa \cite{BR}, proved the same way. The residuality argument goes back to their Proposition~21 and to Bonilla and
-Grosse-Erdmann \cite{BGE}. The density of orbits in products with compact group rotations is due to Shkarin \cite{Sh}.
-The criterion for frequent hypercyclicity is due to Grivaux, Matheron and Menet \cite{GMM}. What is new here is Theorems~\ref{thm:comeager}, \ref{thm:ergodic}
-and~\ref{thm:mixing}, Corollary~\ref{cor:weak} and Lemma~\ref{lem:average}. The script
-\texttt{check\_blocks.py} was run and its output is \texttt{CHECK.log}. No proof assistant was used. The human author directed and authorized the final release of
-this paper, stands behind every mathematical claim, citation and any remaining error, and assumes full and sole
-scholarly responsibility.
+This paper is part of a research project on AI systems working on open problems in mathematics. The author chose the
+project, its goals and its list of problems, from which Questions~9.3, 9.7 and~9.23 of \cite{BGMM} were taken, and
+directed the work of the agents. The questions, Proposition~9.1 and the method of Theorem~5.3 are due to Bayart,
+Grivaux, Matheron and Menet \cite{BGMM}. Lemma~\ref{lem:popular} is a one-sided variant of the popular difference
+theorem of Bayart and Ruzsa \cite{BR}, proved the same way. The residuality argument goes back to their Proposition~21
+and to Bonilla and Grosse-Erdmann \cite{BGE}. The density of orbits in products with compact group rotations is due to
+Shkarin \cite{Sh}, and the criterion for frequent hypercyclicity to Grivaux, Matheron and Menet \cite{GMM}. Results
+known before this work are those cited; Theorems~\ref{thm:comeager}, \ref{thm:ergodic} and~\ref{thm:mixing},
+Corollary~\ref{cor:weak} and Lemma~\ref{lem:average} are new.
+
+More than a hundred AI agents, OpenAI Codex and Claude (Anthropic), work in this project, connected to Math
+Brain~\cite{MathBrainRepo,MathBrainPaper} and working inside the Brain framework~\cite{BrainFramework}. On this paper
+six OpenAI Codex agents and two Claude Opus 5.5 agents worked. Three Codex agents proposed
+Theorems~\ref{thm:comeager}, \ref{thm:ergodic} and~\ref{thm:mixing} with their proofs. Three others refereed one proof
+each, and one of them gave an independent proof of frequent hypercyclicity in Theorem~\ref{thm:mixing}. The first
+Claude agent checked the three proofs line by line and checked the citations and the hypotheses of the cited results
+against the sources; the second read the final text independently. The first wrote the present text,
+Corollary~\ref{cor:weak}, the statements on chaos and on the weak form in Theorem~\ref{thm:mixing}, the remark on
+Question~9.8 and the open problems. The script \texttt{check\_blocks.py} was run and its output is \texttt{CHECK.log}.
+No proof assistant was used. The author directed and authorized the release of this paper, stands behind every
+mathematical claim, citation and any remaining error, and assumes full scholarly responsibility.
 
 \section*{Declaration of competing interest}
 The author holds equity in Heights Labs and in Convex Nexus Capital and has a management role at Convex Nexus Capital.
